@@ -30,3 +30,13 @@ Run the JavaScript tests with:
 ```bash
 node --test assets/analytics.test.mjs workers/analytics.test.mjs
 ```
+
+Deploy analytics changes in this order so the site never sends events to an incompatible API:
+
+```bash
+cd workers
+npx wrangler d1 migrations apply chelebi-analytics --remote --config analytics.wrangler.toml
+npx wrangler deploy --config analytics.wrangler.toml
+```
+
+Publish the site only after both commands succeed.
