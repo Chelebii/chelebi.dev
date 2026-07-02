@@ -1,6 +1,9 @@
 name = "chelebi-anonymous-analytics"
 main = "analytics.js"
-compatibility_date = "2026-03-12"
+compatibility_date = "2026-07-01"
+
+[triggers]
+crons = ["17 3 * * *"]
 
 [vars]
 ALLOWED_ORIGIN = "https://chelebi.dev"
